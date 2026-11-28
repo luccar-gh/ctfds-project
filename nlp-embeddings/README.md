@@ -47,7 +47,7 @@ It contains `embeddings_all.npy` + `embeddings_all_ids.parquet` (one 768-number 
 ## How to run
 
 1. Put Role A's files (`reviews_clean_deduplicated.parquet`, `drug_families.csv`, `brand_generic_drug_name_pairs.csv`) and Role B's files (`cluster_assignments.parquet`, `cluster_profiles.csv`) in `data/`, or add them as Kaggle datasets.
-2. **Kaggle (recommended):** add those datasets and the embeddings dataset above as inputs, turn Internet on (the model is downloaded from Hugging Face) and run **Save & Run All**. It takes about 17 minutes. Seeds are fixed (`random_state=0`).
+2. **Kaggle (recommended):** add those datasets and the embeddings dataset above as inputs, turn Internet on (the model is downloaded from Hugging Face) and run **Save & Run All**. It takes about 20 minutes on a CPU; no GPU is needed because the embeddings are reloaded. Seeds are fixed (`random_state=0`).
 3. **To compute the embeddings from scratch:** run without the embeddings dataset and delete cell C1b (it needs the dataset). Sections C2 and C9 then encode the reviews, which takes hours on a CPU, so use a GPU. `EMBED_ALL_OTHER_REVIEWS = True` also embeds the other 92k reviews.
 4. Kaggle deletes `/kaggle/working` when the session ends, so download the outputs before closing.
 
@@ -67,15 +67,13 @@ vec = dict(zip(ids['review_id'], E))                                        # ve
 labels = pd.read_csv(next(folder.rglob('cluster_labels_final.csv')))        # one row per cluster of B
 ```
 
-## Main results (this run, 100 clusters of B)
+## Main results (100 clusters of B, 300 LSA dimensions)
 
-> **28 Nov:** these results were made on B's previous clustering (150 LSA components). B's committed clusters now use 300 components (same k, but every cluster changed), so the numbers below will change. To update them: run the notebook again on Kaggle with the embeddings dataset and B's current `cluster_assignments.parquet` as inputs. The embeddings are reloaded, not recomputed, so no GPU is needed. Then commit the notebook and `outputs/` (the folder was renamed from `output/` to `outputs/`, the name the notebook and the other roles use).
-
-- **Topic terms:** c-TF-IDF overlaps 0.68 with B's top terms. In 51 of 100 clusters a drug or condition name is among the first five terms (14.3% of the top-10 terms on average).
-- **Coherence:** mean NPMI of the cluster terms is 0.137 against −0.165 for random term sets. The mean cohesion gap is about 0 (−0.006): B's clusters are mostly not separated in meaning space.
-- **Drug purity:** unmasked Sentence-BERT clusters are at least as drug-pure as B's (for example Depression 0.48 against 0.27, baseline 0.09); after masking drug names they fall below B's in three conditions and are close in Acne (0.31 against 0.32).
-- **Agreement with B:** the ARI is between 0.03 and 0.16, so the two clusterings are different.
-- **DBSCAN:** 11–26% noise and one giant cluster per condition.
+- **Topic terms:** c-TF-IDF overlaps 0.48 with B's top-10 terms. In 51 of 100 clusters a drug or condition name is among the first five terms (14.5% of the top-10 terms on average).
+- **Coherence:** mean NPMI of the cluster terms is 0.128 against -0.178 for random term sets. The mean cohesion gap is about 0 (-0.008): B's clusters are mostly not separated in meaning space.
+- **Drug purity:** unmasked, Sentence-BERT clusters are more drug-pure than B's in all four conditions (for example Depression 0.48 against 0.17, baseline 0.09). After masking drug names they fall to 0.14-0.31, below B's in all four, but still above the baseline.
+- **Agreement with B:** the ARI is between 0.03 and 0.13 (0.02-0.07 with drug names masked), so the two clusterings are different.
+- **DBSCAN:** 97-99.9% noise in Birth Control and Acne; in Depression and Pain one giant cluster plus micro-clusters and 27-31% noise.
 
 ## Limitations
 
