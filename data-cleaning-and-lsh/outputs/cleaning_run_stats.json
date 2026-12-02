@@ -899,7 +899,7 @@
   },
   "drug_canonical_names": {
     "atc_mapping_file": "drug_atc_mapping.csv",
-    "use_canonical_drugs_in_a6": false,
+    "use_canonical_drugs_in_story_search": false,
     "n_drug_names": 3669,
     "n_names_not_in_atc_mapping": 92,
     "n_names_with_canonical_from_atc": 3617,

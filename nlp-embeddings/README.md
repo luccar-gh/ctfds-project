@@ -17,7 +17,7 @@ This folder holds the new technique that was not taught in the course. The metho
 | `cluster_labels_sbert_auto.csv` | Five Sentence-BERT keywords per cluster |
 | `cluster_coherence_metrics.csv` | NPMI, random baseline and cohesion per cluster |
 | `sbert_vs_tfidf_summary.csv`, `sbert_masked_v2_summary.csv` | Clustering in meaning space, with and without drug names |
-| `role_c_run_stats.json` | All numbers of the run |
+| `nlp_run_stats.json` | All numbers of the run |
 
 ## Large files (Kaggle dataset)
 
@@ -25,7 +25,7 @@ The embeddings are too large for GitHub, so they are in a public Kaggle dataset:
 
 **<https://www.kaggle.com/datasets/claudiagranado/dataset-input-versionantiguaresultados>**
 
-It contains `embeddings_all.npy` + `embeddings_all_ids.parquet` (one 768-number vector for each of the 128,663 reviews, computed with `FremyCompany/BioLORD-2023`) and the masked version `embeddings_masked_v2_all.npy` + `embeddings_masked_v2_all_ids.parquet` (the 36,365 reviews of the four conditions, with drug names masked). They were computed once in an earlier Kaggle session with the code of section C2; the notebook reloads them from this dataset (C1b), so they are not computed again. The `embeddings_all.npy` that the notebook writes covers only the 36,365 reviews of the four conditions.
+It contains `embeddings_all.npy` + `embeddings_all_ids.parquet` (one 768-number vector for each of the 128,663 reviews, computed with `FremyCompany/BioLORD-2023`) and the masked version `embeddings_masked_v2_all.npy` + `embeddings_masked_v2_all_ids.parquet` (the 36,365 reviews of the four conditions, with drug names masked). They were computed once in an earlier Kaggle session with the code of section 2; the notebook reloads them from this dataset (section 1b), so they are not computed again. The `embeddings_all.npy` that the notebook writes covers only the 36,365 reviews of the four conditions.
 
 ## How to run
 
@@ -33,7 +33,7 @@ It contains `embeddings_all.npy` + `embeddings_all_ids.parquet` (one 768-number 
 
 **Elsewhere:** put the files from `data-cleaning-and-lsh/` (`reviews_clean_deduplicated.parquet`, `drug_families.csv`, `brand_generic_drug_name_pairs.csv`) and `clustering/` (`cluster_assignments.parquet`, `cluster_profiles.csv`) in `data/`, and the embeddings from the dataset above next to the notebook. Requires `numpy`, `pandas`, `scipy`, `scikit-learn` and `sentence-transformers`. All parameters are in section 0 of the notebook.
 
-**To compute the embeddings from scratch:** run without the embeddings dataset and delete cell C1b (it needs the dataset). Sections C2 and C9 then encode the reviews, which takes hours on a CPU, so use a GPU. `EMBED_ALL_OTHER_REVIEWS = True` also embeds the other 92k reviews.
+**To compute the embeddings from scratch:** run without the embeddings dataset and delete cell 1b (it needs the dataset). Sections 2 and 9 then encode the reviews, which takes hours on a CPU, so use a GPU. `EMBED_ALL_OTHER_REVIEWS = True` also embeds the other 92k reviews.
 
 ### Using the outputs in another notebook
 

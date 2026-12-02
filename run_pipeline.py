@@ -1,17 +1,17 @@
 """Run the project's notebooks in order on a local machine and save each one with its outputs.
 
-    python run_pipeline.py                    # A, D, E and validation: about 5 minutes on a laptop
-    python run_pipeline.py --with-clustering  # also B (clustering, about 15 more minutes), see the note below
-    python run_pipeline.py E V                # only some stages, in pipeline order
+    python run_pipeline.py                      # cleaning, atc, itemsets and validation: about 5 minutes on a laptop
+    python run_pipeline.py --with-clustering    # also the clustering (about 15 more minutes), see the note below
+    python run_pipeline.py itemsets validation  # only some stages, in pipeline order
 
 Before the first run: pip install -r requirements.txt, and put the raw UCI files
 drugsComTrain_raw.tsv and drugsComTest_raw.tsv in data/raw/ (see README.md).
 
-Why B and C are not in the default run:
-- B: a rerun gives the same k but moves 0.5-2 % of the reviews to another cluster in Depression and
-  Pain (numerical differences between machines). C's cluster labels and the committed results are built
-  on the committed clusters, so B is only rerun on request.
-- C: computing the Sentence-BERT embeddings needs a GPU (or hours on a CPU). Run it on Kaggle with the
+Why the clustering and NLP notebooks are not in the default run:
+- clustering: a rerun gives the same k but moves 0.5-2 % of the reviews to another cluster in Depression
+  and Pain (numerical differences between machines). The topic labels and the committed results are built
+  on the committed clusters, so the clustering is only rerun on request.
+- nlp: computing the Sentence-BERT embeddings needs a GPU (or hours on a CPU). Run it on Kaggle with the
   embeddings dataset as input (see nlp-embeddings/README.md); --with-nlp runs it here anyway.
 """
 import argparse
@@ -24,14 +24,14 @@ from nbclient import NotebookClient
 
 ROOT = Path(__file__).resolve().parent
 STAGES = {   # pipeline order: every stage only reads the outputs of the stages before it
-    'A': ('Clean + LSH dedup', 'data-cleaning-and-lsh/clean-data-and-lsh.ipynb'),
-    'D': ('ATC mapping', 'atc-mapping/atc-mapping.ipynb'),
-    'B': ('Vectorise + cluster', 'clustering/clustering.ipynb'),
-    'E': ('Side-effect baskets, PCY + rules', 'frequent_itemsets/frequent-itemsets.ipynb'),
-    'C': ('Embeddings + topics', 'nlp-embeddings/nlp-embeddings.ipynb'),
-    'V': ('Validation vs ATC, rating prediction', 'validation/validation.ipynb'),
+    'cleaning': ('Clean + LSH dedup', 'data-cleaning-and-lsh/clean-data-and-lsh.ipynb'),
+    'atc': ('ATC mapping', 'atc-mapping/atc-mapping.ipynb'),
+    'clustering': ('Vectorise + cluster', 'clustering/clustering.ipynb'),
+    'itemsets': ('Side-effect baskets, PCY + rules', 'frequent_itemsets/frequent-itemsets.ipynb'),
+    'nlp': ('Embeddings + topics', 'nlp-embeddings/nlp-embedding.ipynb'),
+    'validation': ('Validation vs ATC, rating prediction', 'validation/validation.ipynb'),
 }
-DEFAULT_STAGES = ['A', 'D', 'E', 'V']
+DEFAULT_STAGES = ['cleaning', 'atc', 'itemsets', 'validation']
 RAW_FILES = ['drugsComTrain_raw', 'drugsComTest_raw']
 
 
@@ -54,19 +54,19 @@ def run_notebook(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stages', nargs='*', help=f'stages to run, from {list(STAGES)} (default: {DEFAULT_STAGES})')
-    parser.add_argument('--with-clustering', action='store_true', help='also rerun B')
-    parser.add_argument('--with-nlp', action='store_true', help='also rerun C (needs a GPU or the embeddings dataset)')
+    parser.add_argument('--with-clustering', action='store_true', help='also rerun the clustering')
+    parser.add_argument('--with-nlp', action='store_true', help='also rerun the NLP notebook (needs a GPU or the embeddings dataset)')
     args = parser.parse_args()
 
     chosen = set(args.stages or DEFAULT_STAGES)
     if args.with_clustering:
-        chosen.add('B')
+        chosen.add('clustering')
     if args.with_nlp:
-        chosen.add('C')
+        chosen.add('nlp')
     unknown = chosen - set(STAGES)
     if unknown:
         parser.error(f'unknown stages {sorted(unknown)}; choose from {list(STAGES)}')
-    if 'A' in chosen and not raw_data_found():
+    if 'cleaning' in chosen and not raw_data_found():
         sys.exit('The raw UCI files are missing: put drugsComTrain_raw.tsv and drugsComTest_raw.tsv in data/raw/ '
                  '(download: https://archive.ics.uci.edu/ml/machine-learning-databases/00462/drugsCom_raw.zip)')
 

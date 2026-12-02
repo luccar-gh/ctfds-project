@@ -1,5 +1,5 @@
 {
-  "input": "A's output: reviews_clean_deduplicated.parquet",
+  "input": "clean data: reviews_clean_deduplicated.parquet",
   "n_reviews": 128663,
   "n_drug_families": 1388,
   "n_drug_names": 3669,

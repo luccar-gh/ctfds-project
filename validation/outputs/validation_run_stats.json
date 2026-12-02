@@ -119,7 +119,7 @@
    "share_low": 0.2
   }
  },
- "c_labels_match_b_clusters": true,
+ "topic_labels_match_clusters": true,
  "atc_agreement": [
   {
    "condition": "Birth Control",
@@ -755,7 +755,7 @@
   },
   {
    "condition": "Birth Control",
-   "features": "experience type (B clusters)",
+   "features": "experience type (clusters)",
    "n_reviews": 17061,
    "share_high": 0.599,
    "auc_mean": 0.7077,
@@ -766,7 +766,7 @@
   },
   {
    "condition": "Birth Control",
-   "features": "side effects (E baskets)",
+   "features": "side effects (baskets)",
    "n_reviews": 17061,
    "share_high": 0.599,
    "auc_mean": 0.7563,
@@ -821,7 +821,7 @@
   },
   {
    "condition": "Depression",
-   "features": "experience type (B clusters)",
+   "features": "experience type (clusters)",
    "n_reviews": 6461,
    "share_high": 0.7598,
    "auc_mean": 0.6749,
@@ -832,7 +832,7 @@
   },
   {
    "condition": "Depression",
-   "features": "side effects (E baskets)",
+   "features": "side effects (baskets)",
    "n_reviews": 6461,
    "share_high": 0.7598,
    "auc_mean": 0.6688,
@@ -887,7 +887,7 @@
   },
   {
    "condition": "Pain",
-   "features": "experience type (B clusters)",
+   "features": "experience type (clusters)",
    "n_reviews": 4866,
    "share_high": 0.8122,
    "auc_mean": 0.7086,
@@ -898,7 +898,7 @@
   },
   {
    "condition": "Pain",
-   "features": "side effects (E baskets)",
+   "features": "side effects (baskets)",
    "n_reviews": 4866,
    "share_high": 0.8122,
    "auc_mean": 0.6062,
@@ -953,7 +953,7 @@
   },
   {
    "condition": "Acne",
-   "features": "experience type (B clusters)",
+   "features": "experience type (clusters)",
    "n_reviews": 4155,
    "share_high": 0.7807,
    "auc_mean": 0.6831,
@@ -964,7 +964,7 @@
   },
   {
    "condition": "Acne",
-   "features": "side effects (E baskets)",
+   "features": "side effects (baskets)",
    "n_reviews": 4155,
    "share_high": 0.7807,
    "auc_mean": 0.664,

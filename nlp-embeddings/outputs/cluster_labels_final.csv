@@ -1,4 +1,4 @@
-condition,cluster,n_reviews,mean_rating,top_drugs,sbert_keywords,ctfidf_top5,npmi,cohesion_gap,label_final,label_source,b_top_terms
+condition,cluster,n_reviews,mean_rating,top_drugs,sbert_keywords,ctfidf_top5,npmi,cohesion_gap,label_final,label_source,tfidf_top_terms
 depression,0,384,7.09,"Citalopram, Viibryd, Sertraline",50 mg | days | anxiety | ive | felt,mg | 10 | 10 mg | 20 mg | 20,0.169,-0.024,50 mg / days / anxiety,auto_keywords_sbert,mg | 10 | 10 mg | 20 mg | 20
 depression,1,230,7.51,"Desvenlafaxine, Viibryd, Deplin",pristiq | better | pristiq weeks | ive | felt,pristiq | taking pristiq | taking | feel | depression,0.07,0.133,pristiq / better / pristiq weeks,auto_keywords_sbert,pristiq | taking pristiq | not | but | taking
 depression,2,234,7.69,"Wellbutrin, Wellbutrin XL, Bupropion",wellbutrin | years | xl | weight | ive,wellbutrin | xl | wellbutrin xl | 150 | day,0.172,0.079,wellbutrin / years / xl,auto_keywords_sbert,wellbutrin | xl | wellbutrin xl | not | but
