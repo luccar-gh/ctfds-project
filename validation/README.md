@@ -81,7 +81,7 @@ These numbers use B's clusters as committed on 28 Nov (300 LSA components). The 
 | `outputs/drug_table.csv` | Everyone: the drugs, their class, number of reviews and mean rating |
 | `outputs/drug_profiles_side_effects.csv`, `drug_profiles_experience_types.csv` | Everyone: the profiles |
 | `outputs/drug_pair_similarity.csv` | Everyone: every pair of drugs, per view, with `same_class_level_4/3` |
-| `outputs/cluster_rating_table.csv` | Report: mean rating per B cluster (with C's label once C has run on B's current clusters) |
+| `outputs/cluster_rating_table.csv` | Report: mean rating per B cluster, with C's label |
 | `outputs/figures/` | Report: `drug_similarity_side_effects`, `drug_similarity_experience_types`, `atc_permutation_test`, `rating_prediction_auc` |
 | `outputs/role_d_validation_run_stats.json` | Report: all numbers |
 
@@ -100,6 +100,6 @@ Locally: **Restart & Run All** (about 1-2 minutes); every input it needs is in t
 ## To do
 
 - [x] Rerun on B's current clusters (28 Nov).
+- [x] Rerun after C's run on B's current clusters (2 Dec): every result is unchanged, and `cluster_rating_table.csv` now has C's labels for the 100 clusters.
 - [ ] Optional: run it on Kaggle with C's masked embeddings to add the *meaning* view.
-- [ ] Rerun once more (1-2 minutes) after C reruns on B's current clusters, so that `cluster_rating_table.csv` gets C's labels.
 - [ ] Write the validation part of the report from `role_d_validation_run_stats.json` and the figures.
