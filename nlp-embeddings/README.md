@@ -1,6 +1,6 @@
 # Sentence-BERT embeddings and automatic topic labels
 
-This folder holds the NLP part: the new technique that was not taught in the course (Sentence-BERT embeddings and topic labelling).
+This folder holds the new technique that was not taught in the course (Sentence-BERT embeddings and topic labelling).
 
 ## Method in brief
 
@@ -16,7 +16,7 @@ This folder holds the NLP part: the new technique that was not taught in the cou
 |---|---|
 | `nlp-embeddings.ipynb` | The whole analysis, step by step, documented, with its outputs |
 | `outputs/` | Result files of the run in the notebook |
-| `data/` | Files of the data-cleaning part (not committed; copy here or add on Kaggle). Files of the clustering part are read from `../clustering/outputs` |
+| `data/` | Files of the data-cleaning part. Files of the clustering part are read from `../clustering/outputs` |
 
 | File in `outputs/` | Contents |
 |---|---|
@@ -51,7 +51,7 @@ This folder holds the NLP part: the new technique that was not taught in the cou
 
 ## Large files (Kaggle dataset)
 
-The embeddings are too large for GitHub (`embeddings_all.npy` is about 395 MB), so they are in a public Kaggle dataset:
+The embeddings are too large for GitHub, so they are in a public Kaggle dataset:
 
 **<https://www.kaggle.com/datasets/claudiagranado/dataset-input-versionantiguaresultados>**
 
@@ -59,10 +59,9 @@ It contains `embeddings_all.npy` + `embeddings_all_ids.parquet` (one 768-number 
 
 ## How to run
 
-1. Put Role A's files (`reviews_clean_deduplicated.parquet`, `drug_families.csv`, `brand_generic_drug_name_pairs.csv`) and Role B's files (`cluster_assignments.parquet`, `cluster_profiles.csv`) in `data/`, or add them as Kaggle datasets.
-2. **Kaggle (recommended):** add those datasets and the embeddings dataset above as inputs, turn Internet on (the model is downloaded from Hugging Face) and run **Save & Run All**. It takes about 20 minutes on a CPU; no GPU is needed because the embeddings are reloaded. Seeds are fixed (`random_state=0`).
+1. Put the cleaned data (`reviews_clean_deduplicated.parquet`, `drug_families.csv`, `brand_generic_drug_name_pairs.csv`, from `data-cleaning-and-lsh/`) and the clustering results (`cluster_assignments.parquet`, `cluster_profiles.csv`, from `clustering/`) in `data/`, or add them as Kaggle datasets.
+2. **Kaggle (recommended):** add those datasets and the embeddings dataset above as inputs, turn Internet on (the model is downloaded from Hugging Face) and run **Save & Run All**. It takes about 20 minutes on a CPU; no GPU is needed because the embeddings are reloaded.
 3. **To compute the embeddings from scratch:** run without the embeddings dataset and delete cell C1b (it needs the dataset). Sections C2 and C9 then encode the reviews, which takes hours on a CPU, so use a GPU. `EMBED_ALL_OTHER_REVIEWS = True` also embeds the other 92k reviews.
-4. Kaggle deletes `/kaggle/working` when the session ends, so download the outputs before closing.
 
 Requires: `numpy`, `pandas`, `scipy`, `scikit-learn`, `sentence-transformers`. All parameters are in section 0 of the notebook.
 
@@ -77,21 +76,20 @@ folder = next(p for p in [Path('/kaggle/input'), Path('../nlp-embeddings/outputs
 E   = np.load(next(folder.rglob('embeddings_all.npy')))                    # (n_reviews, 768), length 1
 ids = pd.read_parquet(next(folder.rglob('embeddings_all_ids.parquet')))    # same row = same review_id
 vec = dict(zip(ids['review_id'], E))                                        # vec[review_id] -> 768 numbers
-labels = pd.read_csv(next(folder.rglob('cluster_labels_final.csv')))        # one row per cluster of B
+labels = pd.read_csv(next(folder.rglob('cluster_labels_final.csv')))        # one row per TF-IDF cluster
 ```
 
-## Main results (100 clusters of B, 300 LSA dimensions)
+## Main results (100 TF-IDF clusters, 300 LSA dimensions)
 
-- **Topic terms:** c-TF-IDF overlaps 0.48 with B's top-10 terms. In 51 of 100 clusters a drug or condition name is among the first five terms (14.5% of the top-10 terms on average).
-- **Coherence:** mean NPMI of the cluster terms is 0.128 against -0.178 for random term sets. The mean cohesion gap is about 0 (-0.008): B's clusters are mostly not separated in meaning space.
-- **Drug purity:** unmasked, Sentence-BERT clusters are more drug-pure than B's in all four conditions (for example Depression 0.48 against 0.17, chance level 0.09). After masking drug names they fall to 0.14-0.31, below B's in all four, but still above the chance level.
-- **Agreement with B:** the ARI is between 0.03 and 0.13 (0.02-0.07 with drug names masked), so the two clusterings are different.
+- **Topic terms:** c-TF-IDF overlaps 0.48 with the top-10 terms of the TF-IDF clustering. In 51 of 100 clusters a drug or condition name is among the first five terms (14.5% of the top-10 terms on average).
+- **Coherence:** mean NPMI of the cluster terms is 0.128 against -0.178 for random term sets. The mean cohesion gap is about 0 (-0.008): the TF-IDF clusters are mostly not separated in meaning space.
+- **Drug purity:** unmasked, Sentence-BERT clusters are more drug-pure than the TF-IDF clusters in all four conditions. After masking drug names they fall to 0.14-0.31, below the TF-IDF clusters in all four, but still above the chance level.
+- **Agreement with the TF-IDF clustering:** the ARI is between 0.03 and 0.13 (0.02-0.07 with drug names masked), so the two clusterings are different.
 - **DBSCAN:** 97-99.9% noise in Birth Control and Acne; in Depression and Pain one giant cluster plus micro-clusters and 27-31% noise.
 
 ## Limitations
-
-- The keywords can only be terms that already appear in the c-TF-IDF candidates; they are suggestions, not final labels, and generic words, condition names and drug names slip in. This is measured, not filtered by hand.
-- There is no manual labelling: the evaluation uses automatic metrics and a qualitative inspection of the keywords. The NPMI and cohesion evaluate the c-TF-IDF terms and B's clusters, not the Sentence-BERT keywords.
-- One model only (BioLORD-2023, no model comparison); it reads at most 128 tokens, so longer reviews are truncated.
-- The drug-name masking list is built only from project files and may miss some names. The share of names left after masking uses the same list, so it is not evidence that masking is complete.
+- The keywords can only be terms that already appear in the c-TF-IDF candidates, so generic words and condition and drug names slip in. We measure this instead of filtering it by hand.
+- There is no manual labelling: the evaluation uses automatic metrics and a qualitative inspection of the keywords. The NPMI and cohesion evaluate the c-TF-IDF terms and the TF-IDF clusters, not the Sentence-BERT keywords.
+- One model only (BioLORD-2023); it reads at most 128 tokens, so longer reviews are truncated.
+- The masking of drugs only hides the drug names found in the project files (`drug_name`, its aliases, the brand-generic pairs and the drug families). Names that are not in those files, stay visible to the model.
 - Number of candidates (30) and diversity (0.5) are design choices, not tuned on data.
