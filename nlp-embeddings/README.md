@@ -6,7 +6,7 @@ This folder holds the new technique that was not taught in the course. The metho
 
 | Path | What it is |
 |---|---|
-| `nlp-embeddings.ipynb` | The whole analysis, documented, with its outputs |
+| `nlp-embedding.ipynb` | The whole analysis, documented, with its outputs |
 | `outputs/` | Result files of the run in the notebook |
 | `data/` | Input files (not committed; see How to run). The clustering results are read from `../clustering/outputs` |
 
