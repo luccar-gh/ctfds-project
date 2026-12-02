@@ -29,7 +29,7 @@ It contains `embeddings_all.npy` + `embeddings_all_ids.parquet` (one 768-number 
 
 ## How to run
 
-**Kaggle (recommended):** open the notebook (https://www.kaggle.com/code/claudiagranado/nlp-embeddings). The inputs are already attached (cleaned data, clustering results and the embeddings dataset above). Turn Internet on (the model is downloaded from Hugging Face) and run **Save & Run All**. It takes about 20 minutes on a CPU; no GPU is needed because the embeddings are reloaded. Seeds are fixed (`random_state=0`).
+**Kaggle (recommended):** open the notebook (https://www.kaggle.com/code/claudiagranado/nlp-embedding). The inputs are already attached (cleaned data, clustering results and the embeddings dataset above). Turn Internet on (the model is downloaded from Hugging Face) and run **Save & Run All**. It takes about 20 minutes on a CPU; no GPU is needed because the embeddings are reloaded. Seeds are fixed (`random_state=0`).
 
 **Elsewhere:** put the files from `data-cleaning-and-lsh/` (`reviews_clean_deduplicated.parquet`, `drug_families.csv`, `brand_generic_drug_name_pairs.csv`) and `clustering/` (`cluster_assignments.parquet`, `cluster_profiles.csv`) in `data/`, and the embeddings from the dataset above next to the notebook. Requires `numpy`, `pandas`, `scipy`, `scikit-learn` and `sentence-transformers`. All parameters are in section 0 of the notebook.
 
