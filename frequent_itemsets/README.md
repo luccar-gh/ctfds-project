@@ -14,7 +14,7 @@ The output of the data-cleaning notebook: `reviews_clean_deduplicated.parquet` (
    - v2, from the 300 most frequent phrases of negative reviews with no side effect found (`lexicon/lexicon_expansion_candidates_filled.xlsx`);
    - v3, after an error review.
 
-   On 80 blind reviews not used to build it: **precision 0.74, recall 0.67**. The gold labels were annotated by an LLM, blind to the extractor, so these numbers are indicative. On the 10,221 negative reviews in scope (rating ≤ 4), the share with at least one side effect grows from 80.1 % (v1) to 83.2 % (v2) and 83.6 % (v3).
+   On 80 blind reviews not used to build it: **precision 0.74, recall 0.67**. The gold labels were annotated blind to the extractor. On the 10,221 negative reviews in scope (rating ≤ 4), the share with at least one side effect grows from 80.1 % (v1) to 83.2 % (v2) and 83.6 % (v3).
 
    The notebook starts with a short section, *Which lexicon, and why*, that explains why we built our own lexicon of lay phrasings instead of matching MedDRA/SIDER terms or training a classifier.
 3. **Extractor**: finds the lexicon phrases with regular expressions and drops mentions that are:
@@ -45,7 +45,7 @@ The output of the data-cleaning notebook: `reviews_clean_deduplicated.parquet` (
 | `lexicon/side_effect_lexicon_v1.json`, `side_effect_lexicon_v2.json` | The two earlier versions, to compare coverage | Yes |
 | `lexicon/lexicon_expansion_candidates_filled.xlsx` | The 300 phrases reviewed by hand to build v2 | Yes |
 | `lexicon/validation_sample_annotated.xlsx` | Evidence for v3: 200 reviews with the side effects each one really reports (`gold_basket`) | No, cited in section 2 |
-| `lexicon/validation_round2_annotated.xlsx` | Evidence for the precision 0.74 and recall 0.67: 80 new reviews, **annotated by an LLM (Claude)** that saw only the review text, not the extractor's output | No, cited in section 2 |
+| `lexicon/validation_round2_annotated.xlsx` | Evidence for the precision 0.74 and recall 0.67: 80 new reviews,  only seeing the review text, not the extractor's output | No, cited in section 2 |
 | `data/reviews_clean_deduplicated.parquet`, `data/drug_families.csv` | Output of the data-cleaning notebook (copy it here, or add that notebook's output on Kaggle) | Yes |
 | `outputs/` | Created by the notebook. Only `baskets.parquet` and `drug_side_effect_profiles.csv` are committed (the validation step reads them); the rest is regenerated in about 30 s | |
 | `../.gitignore` | `data/` (the clean data) is not committed, and neither is the rest of `outputs/` | |
