@@ -45,7 +45,7 @@ The output of the data-cleaning notebook: `reviews_clean_deduplicated.parquet` (
 | `lexicon/side_effect_lexicon_v1.json`, `side_effect_lexicon_v2.json` | The two earlier versions, to compare coverage | Yes |
 | `lexicon/lexicon_expansion_candidates_filled.xlsx` | The 300 phrases reviewed by hand to build v2 | Yes |
 | `lexicon/validation_sample_annotated.xlsx` | Evidence for v3: 200 reviews with the side effects each one really reports (`gold_basket`) | No, cited in section 2 |
-| `lexicon/validation_round2_annotated.xlsx` | Evidence for the precision 0.74 and recall 0.67: 80 new reviews,  only seeing the review text, not the extractor's output | No, cited in section 2 |
+| `lexicon/validation_round2_annotated.xlsx` | Evidence for the precision 0.74 and recall 0.67: 80 new reviews, labelled from the review text only, without seeing the extractor's output | No, cited in section 2 |
 | `data/reviews_clean_deduplicated.parquet`, `data/drug_families.csv` | Output of the data-cleaning notebook (copy it here, or add that notebook's output on Kaggle) | Yes |
 | `outputs/` | Created by the notebook. Only `baskets.parquet` and `drug_side_effect_profiles.csv` are committed (the validation step reads them); the rest is regenerated in about 30 s | |
 | `../.gitignore` | `data/` (the clean data) is not committed, and neither is the rest of `outputs/` | |

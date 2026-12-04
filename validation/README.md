@@ -3,7 +3,7 @@
 This notebook is the last stage of the pipeline. It answers the last two research questions:
 
 - **RQ3**: *Which drugs do patients experience similarly, regardless of official classification?* Every drug gets an **experience profile**, drugs are compared by profile, and the result is checked against the **ATC classes** of the ATC mapping.
-- **RQ4**: *Does the type of experience a patient reports predict their rating?* The clustering notebook showed that the mean rating differs between the k-means clusters; here a model predicts a high or low rating from the cluster, against a baseline and against "only knowing the drug".
+- **RQ4**: *Does the type of experience a patient reports predict their rating?* The mean rating differs between the k-means clusters; here a model predicts a high or low rating from the cluster, against a baseline and against "only knowing the drug".
 
 ## Data
 
