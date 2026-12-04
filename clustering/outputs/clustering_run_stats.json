@@ -547,28 +547,6 @@
       "db_index": 1.6765
     }
   ],
-  "rating_vs_cluster": {
-    "Birth Control": {
-      "H": 2544.83,
-      "p": 0.0,
-      "significant": true
-    },
-    "Depression": {
-      "H": 684.72,
-      "p": 2.1850608733701436e-128,
-      "significant": true
-    },
-    "Pain": {
-      "H": 476.74,
-      "p": 5.022259940972411e-85,
-      "significant": true
-    },
-    "Acne": {
-      "H": 459.48,
-      "p": 4.160967704477911e-82,
-      "significant": true
-    }
-  },
   "k_best": {
     "Birth Control": 23,
     "Depression": 26,
@@ -5303,5 +5281,5 @@
       }
     }
   },
-  "runtime_minutes": 59.5
+  "runtime_minutes": 38.0
 }

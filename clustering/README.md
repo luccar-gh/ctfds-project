@@ -27,9 +27,7 @@ the four conditions: **Birth Control, Depression, Pain and Acne**.
 6. **Compare**: side-by-side DB scores for k-means vs DBSCAN.
 7. **Cluster profiles**: top-10 TF-IDF terms per cluster, mean rating,
    sample reviews, heatmap of term weights, 2D scatter plot.
-8. **Rating vs cluster**: a Kruskal-Wallis test (does cluster membership
-   predict rating?) and a boxplot per condition.
-9. **Save outputs**: parquet, CSV and JSON for the report.
+8. **Save outputs**: parquet, CSV and JSON for the report.
 
 ## What is in this folder
 
@@ -46,7 +44,7 @@ the four conditions: **Birth Control, Depression, Pain and Acne**.
 | `outputs/cluster_assignments.parquet` | Cluster of every review; join to any table on `review_id` |
 | `outputs/cluster_profiles.csv` | Top terms and mean rating per cluster |
 | `outputs/figures/` | Figures: `kmeans_sweep`, `dbscan_knn_distances`, `kmeans_scatter`, `cluster_terms_*`, `rating_by_cluster` |
-| `outputs/clustering_run_stats.json` | All numbers of the run (k_best, DB scores, Kruskal-Wallis) |
+| `outputs/clustering_run_stats.json` | All numbers of the run (k_best, DB scores) |
 
 ## Using the cluster assignments in another notebook
 
